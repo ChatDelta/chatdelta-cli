@@ -221,7 +221,7 @@ mod tests {
     fn make_config() -> DebateConfig {
         DebateConfig {
             proposition: "Test proposition".to_string(),
-            model_a: ModelSpec::from_str("openai:gpt-4o").unwrap(),
+            model_a: ModelSpec::from_str("openai:gpt-6-luna").unwrap(),
             model_b: ModelSpec::from_str("anthropic:claude-3-5-sonnet-20241022").unwrap(),
             moderator: None,
             rounds: 1,
@@ -239,7 +239,7 @@ mod tests {
         transcript.add_turn(DebateTurn {
             role: ParticipantRole::ModelA,
             stage: TurnStage::Opening,
-            model_label: "openai:gpt-4o".to_string(),
+            model_label: "openai:gpt-6-luna".to_string(),
             content: "Model A opening content.".to_string(),
         });
 

@@ -428,10 +428,8 @@ fn print_usage_table(rows: &[(String, Option<u32>, Option<u64>)]) {
 fn print_available_models() {
     println!("\u{1f916} Available AI Models\n");
     println!("OpenAI:");
-    println!("  \u{2022} gpt-5.4         (flagship reasoning \u{2014} most capable)");
-    println!("  \u{2022} o3              (strong reasoning, complex tasks)");
-    println!("  \u{2022} gpt-4o          (fast, highly capable \u{2014} default)");
-    println!("  \u{2022} gpt-4o-mini     (faster, cheaper)\n");
+    println!("  \u{2022} gpt-6.2-sol     (flagship reasoning \u{2014} most capable)");
+    println!("  \u{2022} gpt-6-luna      (fast, low cost \u{2014} default)\n");
 
     println!("Google Gemini:");
     println!("  \u{2022} gemini-3.1-pro        (most capable, reasoning-first)");
@@ -978,7 +976,7 @@ mod tests {
             "chatdelta",
             "debate",
             "--model-a",
-            "openai:gpt-4o",
+            "openai:gpt-6-luna",
             "--model-b",
             "anthropic:claude-sonnet-4-6",
             "--prompt",
@@ -993,7 +991,7 @@ mod tests {
     #[test]
     fn test_debate_args_validation() {
         let valid = DebateArgs {
-            model_a: "openai:gpt-4o".to_string(),
+            model_a: "openai:gpt-6-luna".to_string(),
             model_b: "anthropic:claude-sonnet-4-6".to_string(),
             moderator: None,
             rounds: 1,
