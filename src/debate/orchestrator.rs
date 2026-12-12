@@ -326,7 +326,7 @@ pub fn resolve_auto_moderator(
         return Ok(Some(client));
     }
     if let Ok(key) = env::var("OPENAI_API_KEY").or_else(|_| env::var("CHATGPT_API_KEY")) {
-        let client = create_client("openai", &key, "gpt-4o", config)?;
+        let client = create_client("openai", &key, "gpt-6-luna", config)?;
         return Ok(Some(client));
     }
     Ok(None)

@@ -119,7 +119,7 @@ Run a structured deliberation between two models on a proposition. A third model
 
 ```bash
 chatdelta debate \
-  --model-a openai:gpt-4o \
+  --model-a openai:gpt-6-luna \
   --model-b anthropic:claude-sonnet-4-6 \
   --moderator google:gemini-2.5-flash \
   --prompt "Microservices architecture improves long-term maintainability for most teams."
@@ -131,7 +131,7 @@ Pipe from a file and export the full transcript:
 
 ```bash
 cat proposition.txt | chatdelta debate \
-  --model-a openai:gpt-4o \
+  --model-a openai:gpt-6-luna \
   --model-b anthropic:claude-sonnet-4-6 \
   --rounds 2 \
   --export debate-output.md

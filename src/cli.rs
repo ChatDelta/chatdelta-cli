@@ -71,7 +71,7 @@ pub struct Args {
     pub retries: u32,
 
     /// OpenAI model to use
-    #[arg(long, default_value = "gpt-4o")]
+    #[arg(long, default_value = "gpt-6-luna")]
     pub gpt_model: String,
 
     /// Gemini model to use
@@ -157,7 +157,7 @@ pub enum Commands {
 /// Arguments for the `debate` / `deliberate` subcommand
 #[derive(clap::Args, Debug, Clone)]
 pub struct DebateArgs {
-    /// Model A specification: provider:model  (e.g. openai:gpt-4o, anthropic:claude-opus-4-6)
+    /// Model A specification: provider:model  (e.g. openai:gpt-6-luna, anthropic:claude-opus-4-6)
     #[arg(long, required = true)]
     pub model_a: String,
 

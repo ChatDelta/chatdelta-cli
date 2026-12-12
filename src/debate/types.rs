@@ -6,7 +6,7 @@ use std::fmt;
 use std::path::PathBuf;
 use std::str::FromStr;
 
-/// Parsed model specification from "provider:model" strings (e.g. "openai:gpt-4o")
+/// Parsed model specification from "provider:model" strings (e.g. "openai:gpt-6-luna")
 #[derive(Debug, Clone)]
 pub struct ModelSpec {
     pub provider: String,
@@ -27,7 +27,7 @@ impl FromStr for ModelSpec {
             }
             Some(_) => Err(format!("Model name is empty in '{s}'")),
             None => Err(format!(
-                "Invalid model spec '{s}'. Expected format: provider:model (e.g. openai:gpt-4o)"
+                "Invalid model spec '{s}'. Expected format: provider:model (e.g. openai:gpt-6-luna)"
             )),
         }
     }
@@ -133,7 +133,7 @@ impl fmt::Display for TurnStage {
 pub struct DebateTurn {
     pub role: ParticipantRole,
     pub stage: TurnStage,
-    /// Human-readable label, e.g. "openai:gpt-4o"
+    /// Human-readable label, e.g. "openai:gpt-6-luna"
     pub model_label: String,
     pub content: String,
 }
